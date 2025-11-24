@@ -1,0 +1,13 @@
+import { Router } from "express";
+import dispatcher from "../controllers/dispatcher";
+import { upload } from "../middlewares/multer";
+
+const ExcelRouter = Router();
+
+// Verificar tabla pasando ?libro=ventas o ?libro=remuneraciones
+ExcelRouter.get("/check-table", dispatcher.verificarTabla);
+
+// Procesar excel: enviar form-data con campo 'file' y campo 'libro' indicando el tipo
+ExcelRouter.post("/procesar", upload.single('file'), dispatcher.procesarExcel);
+
+export default ExcelRouter;
